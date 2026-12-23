@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(135deg, #2b0a1a 0%, #4a1230 40%, #6b1f3f 70%, #2b0a1a 100%);
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Плавающие сердечки на фоне */
+  .heart-bg {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.12;
+    font-size: 24px;
+    color: #ffb6d5;
+    animation: floatUp linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    background: rgba(40, 8, 25, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 182, 213, 0.3);
+    border-radius: 28px;
+    padding: 45px 35px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 100, 160, 0.15);
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-size: 1.9rem;
+    text-align: center;
+    margin-bottom: 30px;
+    background: linear-gradient(90deg, #ffd1e3, #ff8fb8, #ffd1e3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: normal;
+    letter-spacing: 1px;
+    line-height: 1.35;
+  }
+
+  .question {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 28px;
+    color: #ffe4f0;
+    line-height: 1.45;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .progress {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #d98cb5;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  button.option {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 182, 213, 0.35);
+    color: #ffe4f0;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 15px 20px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+    line-height: 1.35;
+  }
+
+  button.option:hover {
+    background: rgba(255, 143, 184, 0.2);
+    border-color: #ff8fb8;
+    transform: translateX(4px);
+    box-shadow: 0 4px 18px rgba(255, 100, 160, 0.25);
+  }
+
+  button.option:active {
+    transform: scale(0.98);
+  }
+
+  /* Выбранный ответ — просто белый */
+  button.option.selected {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: #ffffff;
+    color: #4a1230;
+    font-weight: bold;
+  }
+
+  /* Поле пароля */
+  .password-box {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  input[type="password"] {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 1.15rem;
+    font-family: inherit;
+    text-align: center;
+    letter-spacing: 4px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 182, 213, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    outline: none;
+    transition: all 0.25s ease;
+  }
+
+  input:focus {
+    border-color: #ff8fb8;
+    box-shadow: 0 0 0 3px rgba(255, 143, 184, 0.2);
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  button.main-btn {
+    padding: 16px;
+    font-size: 1.05rem;
+    font-family: inherit;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff6fa5, #ff8fb8);
+    color: #fff;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 22px rgba(255, 100, 160, 0.4);
+  }
+
+  button.main-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(255, 100, 160, 0.55);
+  }
+
+  button.main-btn:active {
+    transform: scale(0.97);
+  }
+
+  .error-msg {
+    color: #ff9aae;
+    text-align: center;
+    font-size: 0.9rem;
+    min-height: 20px;
+    font-style: italic;
+  }
+
+  /* Финальный экран */
+  .final-screen {
+    text-align: center;
+    animation: finalAppear 1.2s ease;
+  }
+
+  @keyframes finalAppear {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .final-screen h1 {
+    font-size: 3.2rem;
+    margin-bottom: 30px;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #ffd1e3, #ff8fb8, #ffd1e3, #ff8fb8);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  .final-screen .cipher {
+    font-family: 'Courier New', monospace;
+    font-size: 1.05rem;
+    color: #d98cb5;
+    letter-spacing: 3px;
+    line-height: 1.9;
+    opacity: 0.85;
+    margin-top: 10px;
+    word-spacing: 6px;
+  }
+
+  .final-heart {
+    font-size: 3rem;
+    animation: beat 1.2s ease-in-out infinite;
+    margin-bottom: 20px;
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  /* Экран с ошибкой */
+  .fail-screen {
+    text-align: center;
+    animation: finalAppear 0.6s ease;
+  }
+
+  .fail-screen h1 {
+    font-size: 2.4rem;
+    margin-bottom: 28px;
+    background: linear-gradient(90deg, #ffd1e3, #ff8fb8, #ffd1e3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .fail-screen .fail-heart {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: beat 1.2s ease-in-out infinite;
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 32px 22px; }
+    h1 { font-size: 1.55rem; }
+    .final-screen h1 { font-size: 2.3rem; }
+    .fail-screen h1 { font-size: 1.9rem; }
+    button.option { font-size: 0.95rem; padding: 14px 16px; }
+    .question { font-size: 1.08rem; }
+    .final-screen .cipher { font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="app"></div>
+
+<script>
+  // === ДАННЫЕ ===
+  const PASSWORD = "011172";
+
+  const QUESTIONS = [
+    {
+      q: "Чисто разминка. Как меня зовут?",
+      options: ["Владимирский централ", "Вован", "Володя", "Владимир"],
+      correct: 3
+    },
+    {
+      q: "Уже посложнее. Где мы познакомились?",
+      options: ["Автобус", "Питер", "Дача", "Поезд"],
+      correct: 2
+    },
+    {
+      q: "Что я украл у тебя в детстве?",
+      options: ["Мягкую игрушку", "Спиннер", "Машинку на пульте управления", "Пистолетик"],
+      correct: 1
+    },
+    {
+      q: "От кого я получил по башке за это?",
+      options: ["Мама", "Папа", "Бабушка", "Все сразу"],
+      correct: 3
+    },
+    {
+      q: "√4489 = ?",
+      options: ["289", "453", "183", "67"],
+      correct: 3
+    },
+    {
+      q: "В какой стране мы были оба, но не вместе?",
+      options: ["Тунис", "Турция", "Греция", "Египет"],
+      correct: 0
+    },
+    {
+      q: "Что сказал мой папа, когда я рассказал про тебя?",
+      options: ["Прикольно", "Круто", "Поздравляю", "Чё, прям с языком?"],
+      correct: 3
+    },
+    {
+      q: "За что я должен пожизненно отрабатывать вашей семье?",
+      options: ["За", "Тот", "Самый", "Матрас"],
+      correct: 3
+    },
+    {
+      q: "Что я сказал при первой нашей встрече?",
+      options: ["Приветики пистолетики", "Встретил бы — никогда не узнал", "Красиво выглядишь", "Я думал, ты выше меня"],
+      correct: 1
+    },
+    {
+      q: "Что я сделал, чтобы попасть к тебе на выдачу аттестатов? (Мне отказали во всех вариантах, кроме одного)",
+      options: [
+        "Сказал на работе, что ты моя невеста",
+        "Сказал на работе: по семейным обстоятельствам",
+        "Взял больничный",
+        "Наврал, что еду к бабке"
+      ],
+      correct: 0
+    }
+  ];
+
+  const FINAL_CIPHER = "9 1 4 13 33 15 10 17 16 5 12 18 16 3 1 20 30";
+
+  // === СОСТОЯНИЕ ===
+  let currentQuestion = 0;
+  let answers = [];
+  let answered = false;
+
+  const app = document.getElementById("app");
+
+  // === ФОН: сердечки ===
+  function createBackgroundHearts() {
+    const hearts = ["❤", "♡", "♥", "❥", "💗"];
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement("div");
+      h.className = "heart-bg";
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = (14 + Math.random() * 22) + "px";
+      h.style.animationDuration = (12 + Math.random() * 18) + "s";
+      h.style.animationDelay = (Math.random() * 20) + "s";
+      document.body.appendChild(h);
+    }
+  }
+
+  // === ЭКРАН ПАРОЛЯ ===
+  function renderPassword() {
+    app.innerHTML = `
+      <h1>В тот день я впервые сказал,<br>что люблю тебя. Найди его.</h1>
+      <div class="password-box">
+        <input type="password" id="pwd-input" maxlength="6" inputmode="numeric" autocomplete="off">
+        <button class="main-btn" id="pwd-btn">Продолжить</button>
+        <div class="error-msg" id="pwd-error"></div>
+      </div>
+    `;
+
+    const input = document.getElementById("pwd-input");
+    const btn = document.getElementById("pwd-btn");
+    const err = document.getElementById("pwd-error");
+
+    input.focus();
+
+    function tryEnter() {
+      if (input.value === PASSWORD) {
+        err.textContent = "";
+        currentQuestion = 0;
+        answers = [];
+        renderQuestion();
+      } else {
+        err.textContent = "упс 💔";
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    btn.addEventListener("click", tryEnter);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") tryEnter();
+    });
+  }
+
+  // === ЭКРАН ВОПРОСА ===
+  function renderQuestion() {
+    answered = false;
+    const q = QUESTIONS[currentQuestion];
+    const num = currentQuestion + 1;
+    const total = QUESTIONS.length;
+
+    app.innerHTML = `
+      <div class="progress">Вопрос ${num} из ${total}</div>
+      <div class="question">${q.q}</div>
+      <div class="options" id="options"></div>
+    `;
+
+    const optionsEl = document.getElementById("options");
+
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "option";
+      btn.textContent = opt;
+      btn.addEventListener("click", () => handleAnswer(idx, btn));
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(idx, btn) {
+    if (answered) return;
+    answered = true;
+
+    // подсветка выбранного — белым, независимо от правильности
+    btn.classList.add("selected");
+
+    // сохраняем ответ
+    answers[currentQuestion] = idx;
+
+    // блокируем остальные кнопки
+    document.querySelectorAll("#options .option").forEach(b => b.disabled = true);
+
+    // всегда переходим к следующему вопросу
+    setTimeout(() => {
+      currentQuestion++;
+      if (currentQuestion < QUESTIONS.length) {
+        renderQuestion();
+      } else {
+        finishTest();
+      }
+    }, 500);
+  }
+
+  // === ПРОВЕРКА РЕЗУЛЬТАТА ===
+  function finishTest() {
+    const allCorrect = answers.every((ans, i) => ans === QUESTIONS[i].correct);
+
+    if (allCorrect) {
+      renderFinal();
+    } else {
+      renderFail();
+    }
+  }
+
+  // === ЭКРАН ПРОВАЛА ===
+  function renderFail() {
+    app.innerHTML = `
+      <div class="fail-screen">
+        <div class="fail-heart">💔</div>
+        <h1>Ты где-то ошиблась</h1>
+        <button class="main-btn" id="restart-btn">Начать заново</button>
+      </div>
+    `;
+
+    document.getElementById("restart-btn").addEventListener("click", () => {
+      currentQuestion = 0;
+      answers = [];
+      renderQuestion();
+    });
+  }
+
+  // === ФИНАЛЬНЫЙ ЭКРАН ===
+  function renderFinal() {
+    app.innerHTML = `
+      <div class="final-screen">
+        <div class="final-heart">❤️</div>
+        <h1>Умница,<br>остался один шаг</h1>
+        <div class="cipher">${FINAL_CIPHER}</div>
+      </div>
+    `;
+  }
+
+  // === СТАРТ ===
+  createBackgroundHearts();
+  renderPassword();
+</script>
+
+</body>
+</html>
